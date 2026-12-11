@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>InsureTrack – vehicle insurance tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4F8A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="InsureTrack">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1C2430;--paper:#F6F8FB;--card:#fff;--line:#D8DEE6;--blue:#0B4F8A;--plate:#fff;--red:#C62828;--amber:#B85C00;--green:#2E7D32;--muted:#5B6675;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--ink:#E7ECF2;--paper:#10161E;--card:#18212C;--line:#2B3644;--blue:#5AA2E6;--plate:#F3F3EE;--red:#FF6B6B;--amber:#FFB14A;--green:#6BCB77;--muted:#9AA6B4;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Atkinson Hyperlegible",system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:0 0 env(safe-area-inset-bottom);line-height:1.45}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+header img{width:40px;height:40px;border-radius:10px;background:#fff1}
+header .t{flex:1;min-width:0}
+#install{background:#fff;color:var(--blue);border:none;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+#install[hidden]{display:none}
+html{overscroll-behavior-y:none}
+button,a,.chip{-webkit-tap-highlight-color:transparent;user-select:none;transition:transform .08s}
+button:active,.chip:active{transform:scale(.96)}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+header h1{margin:0;font-size:1.35rem}
+header p{margin:2px 0 0;opacity:.9;font-size:.95rem}
+main{max-width:720px;margin:0 auto;padding:12px 12px 110px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.alert{background:var(--card);border-left:5px solid var(--red);padding:10px 12px;margin-bottom:12px;border-radius:6px}
+.pol{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.plate{display:inline-block;background:var(--plate);color:#111;border:2px solid #111;border-radius:6px;padding:3px 10px;font-weight:700;font-size:1.15rem;letter-spacing:.06em}
+.plate small{font-size:.75rem;margin-right:6px}
+.days{text-align:right;grid-row:span 2}
+.days b{display:block;font-size:2.1rem;line-height:1}
+.days span{font-size:.8rem;color:var(--muted)}
+.s-red .days{color:var(--red)}.s-amber .days{color:var(--amber)}.s-green .days{color:var(--green)}
+.s-red{border-left:6px solid var(--red)}.s-amber{border-left:6px solid var(--amber)}.s-green{border-left:6px solid var(--green)}
+.meta{font-size:.93rem;color:var(--muted)}
+.meta strong{color:var(--ink)}
+.act{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+.act button,.link{background:none;border:none;color:var(--blue);font:inherit;font-weight:700;padding:6px 8px;cursor:pointer;text-decoration:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--blue);color:#fff;border:none;border-radius:14px;padding:14px 20px;font:inherit;font-weight:700;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.tools button,.tools label{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+dialog{border:none;border-radius:12px;padding:0;width:min(520px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+form{padding:16px;display:grid;gap:10px}
+form h2{margin:0 0 4px;font-size:1.2rem}
+label.f{display:grid;gap:3px;font-size:.9rem;color:var(--muted)}
+input,select{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+.row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.row button{font:inherit;font-weight:700;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.row .pri{background:var(--blue);color:#fff;border-color:var(--blue)}
+.docs{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:6px;display:grid;gap:2px}
+.doc{display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.doc span{flex:1;min-width:150px;font-size:.92rem;overflow-wrap:anywhere}
+.doc small{color:var(--muted)}
+.doc button{background:none;border:none;color:var(--blue);font:inherit;font-weight:700;padding:6px 8px;cursor:pointer}
+.back{background:none;border:none;color:var(--blue);font:inherit;font-weight:700;font-size:1.05rem;padding:8px 0;cursor:pointer}
+.plate[data-a]{cursor:pointer}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 6px}
+.kv dt{color:var(--muted)}.kv dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 12px}.box .docs{border:0;padding:0}
+#view h3{margin:18px 0 8px;font-size:1.08rem}
+.tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:400}tr:last-child td{border-bottom:0}.up{color:var(--red)}.down{color:var(--green)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:8px;display:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><img src="icon-192.png" alt=""><div class="t"><h1>InsureTrack</h1><p id="sum">Vehicle insurance renewals</p></div><button id="install">Install app</button></header>
+<main>
+<div id="home">
+  <div id="alerts"></div>
+  <div class="bar" id="owners"></div>
+  <div id="list"></div>
+  <div class="tools">
+    <button id="calAll">Add all reminders to calendar (.ics)</button>
+    <button id="notif">Turn on alerts</button>
+    <button id="backup">Back up to file (with documents)</button>
+    <label>Restore from file<input type="file" id="restore" accept=".json,application/json" hidden></label>
+  </div>
+</div>
+<section id="view" hidden></section>
+</main>
+<button class="fab" id="add">+ Add policy</button>
+<dialog id="dlg"><form id="frm" method="dialog">
+  <h2 id="ftitle">Add policy</h2>
+  <label class="f">Vehicle type<select name="type"><option>Two-wheeler</option><option>Four-wheeler</option><option>Other</option></select></label>
+  <label class="f">Registration number *<input name="reg" required placeholder="KA 10 AB 1234"></label>
+  <label class="f">Owner *<input name="owner" required list="ownerList" placeholder="Self, Father, Wife…"></label>
+  <datalist id="ownerList"></datalist>
+  <label class="f">Insurance company<input name="insurer"></label>
+  <label class="f">Policy number<input name="policyNo"></label>
+  <label class="f">Expiry date *<input name="expiry" type="date" required></label>
+  <label class="f">Premium (₹)<input name="premium" inputmode="decimal"></label>
+  <label class="f">Notes<input name="notes" placeholder="Agent name, phone…"></label>
+  <div class="row"><button type="button" id="cancel">Cancel</button><button class="pri" type="submit">Save policy</button></div>
+</form></dialog>
+<dialog id="howto"><form method="dialog">
+  <h2>Install InsureTrack</h2>
+  <p style="margin:0">Android (Chrome):</p>
+  <ol class="steps"><li>Tap the ⋮ menu at the top right.</li><li>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.</li><li>Tap <strong>Install</strong>.</li></ol>
+  <p style="margin:6px 0 0">iPhone (Safari):</p>
+  <ol class="steps"><li>Tap the Share button.</li><li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li></ol>
+  <div class="row"><button class="pri">Got it</button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script>
+const KEY='insuretrack.v1', $=s=>document.querySelector(s);
+let list=[], filter='All', editId=null;
+try{list=JSON.parse(localStorage.getItem(KEY))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){toast('Could not save – storage blocked')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',2500)};
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fmt=s=>parse(s).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const daysLeft=s=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((parse(s)-t)/864e5)};
+const addYear=s=>{const d=parse(s);d.setFullYear(d.getFullYear()+1);return iso(d)};
+const icon=t=>t==='Two-wheeler'?'🏍️':t==='Four-wheeler'?'🚗':'🚚';
+
+function render(){
+  const owners=[...new Set(list.map(p=>p.owner.trim()).filter(Boolean))].sort();
+  if(filter!=='All'&&!owners.includes(filter))filter='All';
+  $('#ownerList').innerHTML=owners.map(o=>`<option value="${esc(o)}">`).join('');
+  $('#owners').innerHTML=owners.length>1?['All',...owners].map(o=>`<button class="chip" aria-pressed="${o===filter}" data-o="${esc(o)}">${esc(o)}</button>`).join(''):'';
+  const exp=list.filter(p=>daysLeft(p.expiry)<0), due=list.filter(p=>{const d=daysLeft(p.expiry);return d>=0&&d<=30});
+  $('#sum').textContent=list.length?`${list.length} policies · ${exp.length} expired · ${due.length} due within 30 days`:'Vehicle insurance renewals';
+  $('#alerts').innerHTML=[...exp,...due].length?`<div class="alert"><strong>Renew soon:</strong> ${[...exp,...due].map(p=>esc(p.reg.toUpperCase())).join(', ')}</div>`:'';
+  const shown=list.filter(p=>filter==='All'||p.owner.trim()===filter).sort((a,b)=>a.expiry.localeCompare(b.expiry));
+  $('#list').innerHTML=shown.length?shown.map(p=>{
+    const d=daysLeft(p.expiry), s=d<=0?'red':d<=30?'amber':'green';
+    const big=d<0?-d:d, lbl=d<0?'days overdue':d===0?'expires today':'days left';
+    return `<article class="pol s-${s}">
+      <div><span class="plate" data-a="view" data-id="${p.id}"><small>${icon(p.type)}</small>${esc(p.reg.toUpperCase())}</span></div>
+      <div class="days"><b>${big}</b><span>${lbl}</span></div>
+      <div class="meta"><strong>${esc(p.owner)}</strong>${p.insurer?' – '+esc(p.insurer):''}<br>
+        Expiry ${fmt(p.expiry)}${p.premium?`, ₹${esc(p.premium)}`:''}${p.policyNo?`<br>Policy no. ${esc(p.policyNo)}`:''}${p.notes?`<br>${esc(p.notes)}`:''}</div>
+      ${docsHtml(p)}
+      <div class="act"><button data-a="view" data-id="${p.id}">View</button><button data-a="attach" data-id="${p.id}">Attach PDF</button><button data-a="renew" data-id="${p.id}">Renewed</button><button data-a="edit" data-id="${p.id}">Edit</button>
+        <a class="link" target="_blank" rel="noopener" href="${gcal(p)}">Google Calendar</a><button data-a="del" data-id="${p.id}">Delete</button></div>
+    </article>`}).join(''):`<p class="empty">No policies yet. Tap “+ Add policy” to add your first vehicle.</p>`;
+  renderView();
+}
+// ---- Documents (stored on this phone in IndexedDB) ----
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dbp=new Promise((res,rej)=>{const r=indexedDB.open('insuretrack',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const idb=(mode,fn)=>dbp.then(d=>new Promise((res,rej)=>{const t=d.transaction('docs',mode),q=fn(t.objectStore('docs'));t.oncomplete=()=>res(q.result);t.onerror=()=>rej(t.error)}));
+const putDoc=(id,v)=>idb('readwrite',s=>s.put(v,id)), getDoc=id=>idb('readonly',s=>s.get(id)), delDoc=id=>idb('readwrite',s=>s.delete(id));
+const size=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
+const canShare=!!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]}));
+const docsHtml=p=>(p.docs||[]).length?`<div class="docs">${p.docs.map(d=>`<div class="doc"><span>📄 ${esc(d.name)} <small>${size(d.size)}</small></span>
+  <button data-a="dl" data-id="${p.id}" data-did="${d.id}">Download</button>${canShare?`<button data-a="share" data-id="${p.id}" data-did="${d.id}">Share</button>`:''}<button data-a="rmdoc" data-id="${p.id}" data-did="${d.id}">Remove</button></div>`).join('')}</div>`:'';
+const fileIn=Object.assign(document.createElement('input'),{type:'file',accept:'application/pdf,image/*',multiple:true});let attachTo=null;
+fileIn.onchange=async()=>{const p=list.find(x=>x.id===attachTo);if(!p)return;let n=0;
+  for(const f of fileIn.files){const did=uid(),type=f.type||'application/pdf';
+    try{await putDoc(did,{name:f.name,type,blob:new Blob([await f.arrayBuffer()],{type})});(p.docs=p.docs||[]).push({id:did,name:f.name,size:f.size});n++}
+    catch(e){toast(`Could not store ${f.name} – phone storage may be full`)}}
+  fileIn.value='';save();render();if(n){toast(`${n} document(s) attached`);navigator.storage?.persist?.()}};
+const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
+function gcal(p){const d=parse(p.expiry);d.setDate(d.getDate()-7);const s=iso(d).replace(/-/g,''),e=new Date(d);e.setDate(e.getDate()+1);
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(`Renew insurance: ${p.reg.toUpperCase()} (${p.owner})`)+
+  `&dates=${s}/${iso(e).replace(/-/g,'')}&details=`+encodeURIComponent(`${p.insurer} policy ${p.policyNo} expires on ${fmt(p.expiry)}`)}
+let renewFrom=null;
+function openForm(p,title){renewFrom=null;const f=$('#frm');editId=p?p.id:null;$('#ftitle').textContent=title;
+  ['type','reg','owner','insurer','policyNo','expiry','premium','notes'].forEach(k=>f[k].value=p?p[k]??'':(k==='type'?'Four-wheeler':''));
+  $('#dlg').showModal()}
+$('#add').onclick=()=>openForm(null,'Add policy');
+$('#cancel').onclick=()=>$('#dlg').close();
+$('#frm').onsubmit=e=>{const f=e.target,v={};['type','reg','owner','insurer','policyNo','expiry','premium','notes'].forEach(k=>v[k]=f[k].value.trim());
+  if(editId)list=list.map(p=>{if(p.id!==editId)return p;const n={...p,...v};if(renewFrom&&renewFrom.id===editId)n.history=[{expiry:p.expiry,insurer:p.insurer,policyNo:p.policyNo,premium:p.premium,renewedOn:iso(new Date())},...(p.history||[])];return n});else list.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...v});
+  const wasRenew=!!renewFrom;renewFrom=null;save();render();
+  if(wasRenew)setTimeout(()=>{if(confirm('Policy renewed. Update your calendar reminders with the new dates now?'))$('#calAll').click()},300);else toast('Policy saved')};
+$('#owners').onclick=e=>{const o=e.target.dataset.o;if(o!==undefined){filter=o;render()}};
+$('#list').onclick=async e=>{const t=e.target.closest('[data-a]');if(!t)return;const{a,id,did}=t.dataset;if(a==='back'){location.hash='';return}const p=list.find(x=>x.id===id);if(!p)return;
+  if(a==='view')location.hash='v-'+id;
+  if(a==='edit')openForm(p,'Edit policy');
+  if(a==='renew'){openForm({...p,expiry:addYear(p.expiry)},'Renewed – check details');renewFrom=p}
+  if(a==='attach'){attachTo=id;fileIn.click()}
+  if(a==='dl'||a==='share'){const d=await getDoc(did).catch(()=>null);if(!d)return toast('Document not found on this phone');
+    const file=new File([d.blob],d.name,{type:d.type});
+    if(a==='share')navigator.share({files:[file],title:d.name}).catch(()=>{});
+    else{const u=URL.createObjectURL(file),x=document.createElement('a');x.href=u;x.download=d.name;x.click();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Downloading '+d.name)}}
+  if(a==='rmdoc'&&confirm('Remove this document from the app?')){await delDoc(did).catch(()=>{});p.docs=p.docs.filter(x=>x.id!==did);save();render();toast('Document removed')}
+  if(a==='del'&&confirm(`Delete ${p.reg.toUpperCase()} and its documents?`)){(p.docs||[]).forEach(d=>delDoc(d.id).catch(()=>{}));list=list.filter(x=>x.id!==id);if(location.hash)location.hash='';save();render();toast('Policy deleted')}};
+$('#view').onclick=$('#list').onclick;
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#backup').onclick=async()=>{toast('Preparing backup…');const docs={};
+  for(const p of list)for(const d of p.docs||[]){const v=await getDoc(d.id).catch(()=>null);if(v)docs[d.id]={name:v.name,type:v.type,data:await b64(v.blob)}}
+  download(`insuretrack-backup-${iso(new Date())}.json`,JSON.stringify({app:'InsureTrack',version:2,policies:list,docs}),'application/json');toast('Backup downloaded')};
+$('#restore').onchange=async e=>{try{const raw=JSON.parse(await e.target.files[0].text());const data=Array.isArray(raw)?raw:raw.policies;if(!Array.isArray(data))throw 0;
+  for(const[id,v]of Object.entries(raw.docs||{})){const bin=Uint8Array.from(atob(v.data),c=>c.charCodeAt(0));await putDoc(id,{name:v.name,type:v.type,blob:new Blob([bin],{type:v.type})})}
+  const ids=new Set(list.map(p=>p.id));list=list.concat(data.filter(p=>p.id&&p.reg&&p.expiry&&!ids.has(p.id)));save();render();toast(`Restored ${data.length} policies`)}
+  catch(_){toast('That file is not an InsureTrack backup')}e.target.value=''};
+// One calendar event at 9 AM on each of: 30, 15, 7, 1 days before, and expiry day
+$('#calAll').onclick=()=>{if(!list.length)return toast('Add a policy first');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//InsureTrack//EN'];const stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  list.forEach(p=>[30,15,7,1,0].forEach(n=>{const d=parse(p.expiry);d.setDate(d.getDate()-n);if(daysLeft(iso(d))<0)return;const ds=iso(d).replace(/-/g,'');
+    L.push('BEGIN:VEVENT',`UID:${p.id}-${n}@insuretrack`,`DTSTAMP:${stamp}`,`DTSTART:${ds}T090000`,`DTEND:${ds}T093000`,
+      `SUMMARY:Renew insurance: ${p.reg.toUpperCase()} (${p.owner})${n?` – ${n} day(s) left`:' – expires today'}`,
+      `DESCRIPTION:${(p.insurer+' policy '+p.policyNo+' expires on '+fmt(p.expiry)).replace(/[,;]/g,'\\$&')}`,
+      'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Insurance renewal','TRIGGER:-PT0M','END:VALARM','END:VEVENT')}));
+  L.push('END:VCALENDAR');download('insurance-reminders.ics',L.join('\r\n'),'text/calendar');toast('Calendar file downloaded – open it to add reminders')};
+// Alerts shown when the app is opened (once a day)
+async function notifyDue(){if(!('Notification'in window)||Notification.permission!=='granted'||!('serviceWorker'in navigator))return;
+  const today=iso(new Date());if(localStorage.getItem(KEY+'.notified')===today)return;
+  const due=list.filter(p=>daysLeft(p.expiry)<=30);if(!due.length)return;
+  const reg=await navigator.serviceWorker.ready;
+  due.forEach(p=>{const d=daysLeft(p.expiry);reg.showNotification(`Renew insurance: ${p.reg.toUpperCase()}`,{body:`${p.owner} – ${d<0?`expired ${-d} day(s) ago`:d===0?'expires today':`expires in ${d} day(s)`} (${fmt(p.expiry)})`,tag:p.id,icon:'icon.svg'})});
+  localStorage.setItem(KEY+'.notified',today)}
+$('#notif').onclick=async()=>{if(!('Notification'in window))return toast('This browser does not support alerts');
+  const r=await Notification.requestPermission();toast(r==='granted'?'Alerts on – shown when you open the app':'Alerts blocked in browser settings');localStorage.removeItem(KEY+'.notified');notifyDue()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(notifyDue).catch(()=>{});
+// ---- Vehicle view screen ----
+function renderView(){
+  const id=location.hash.startsWith('#v-')?location.hash.slice(3):null, p=id&&list.find(x=>x.id===id);
+  $('#home').hidden=!!p;$('#view').hidden=!p;$('#add').hidden=!!p;if(!p)return;
+  const d=daysLeft(p.expiry), s=d<=0?'red':d<=30?'amber':'green';
+  const rows=[{expiry:p.expiry,insurer:p.insurer,policyNo:p.policyNo,premium:p.premium,cur:true},...(p.history||[])];
+  const num=x=>parseFloat(String(x).replace(/[^\d.]/g,''));
+  const hist=rows.map((r,i)=>{const a=num(r.premium),b=rows[i+1]?num(rows[i+1].premium):NaN,df=a-b;
+    const ch=isFinite(df)&&df!==0?` <span class="${df>0?'up':'down'}">${df>0?'+':'−'}₹${Math.abs(df).toLocaleString('en-IN')}</span>`:'';
+    return `<tr><td>${fmt(r.expiry)}${r.cur?' (current)':''}</td><td>${esc(r.insurer)||'–'}</td><td>${esc(r.policyNo)||'–'}</td><td>${r.premium?'₹'+esc(r.premium):'–'}${ch}</td></tr>`}).join('');
+  const total=rows.reduce((t,r)=>t+(num(r.premium)||0),0);
+  $('#view').innerHTML=`<button class="back" data-a="back">‹ All vehicles</button>
+  <article class="pol s-${s}"><div><span class="plate"><small>${icon(p.type)}</small>${esc(p.reg.toUpperCase())}</span></div>
+    <div class="days"><b>${d<0?-d:d}</b><span>${d<0?'days overdue':d===0?'expires today':'days left'}</span></div>
+    <div class="meta"><strong>${esc(p.owner)}</strong> – ${esc(p.type)}</div></article>
+  <dl class="kv"><dt>Insurance company</dt><dd>${esc(p.insurer)||'–'}</dd><dt>Policy number</dt><dd>${esc(p.policyNo)||'–'}</dd>
+    <dt>Valid until</dt><dd>${fmt(p.expiry)}</dd><dt>Premium</dt><dd>${p.premium?'₹'+esc(p.premium):'–'}</dd>
+    ${p.notes?`<dt>Notes</dt><dd>${esc(p.notes)}</dd>`:''}</dl>
+  <div class="act"><button data-a="renew" data-id="${p.id}">Renewed</button><button data-a="edit" data-id="${p.id}">Edit</button>
+    <button data-a="attach" data-id="${p.id}">Attach PDF</button><a class="link" target="_blank" rel="noopener" href="${gcal(p)}">Google Calendar</a>
+    <button data-a="del" data-id="${p.id}">Delete</button></div>
+  <h3>Documents</h3>${(p.docs||[]).length?`<div class="box">${docsHtml(p)}</div>`:'<p class="meta">No documents yet. Tap “Attach PDF” to add the policy copy.</p>'}
+  <h3>Renewal history</h3><div class="tbl"><table><thead><tr><th>Valid until</th><th>Insurer</th><th>Policy no.</th><th>Premium</th></tr></thead><tbody>${hist}</tbody></table></div>
+  <p class="meta">${rows.length} year(s) recorded${total?` · total premium ₹${total.toLocaleString('en-IN')}`:''}. Each time you tap “Renewed” and save, the previous year moves into this list.</p>`;
+}
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+// Install button
+let deferredPrompt=null;
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(standalone)$('#install').hidden=true;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!standalone)$('#install').hidden=false});
+$('#install').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();const c=await deferredPrompt.userChoice;deferredPrompt=null;if(c.outcome==='accepted')$('#install').hidden=true}else $('#howto').showModal()};
+addEventListener('appinstalled',()=>{$('#install').hidden=true;toast('InsureTrack installed – find it on your home screen')});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+{"id":"./","name":"InsureTrack – Vehicle insurance","short_name":"InsureTrack","description":"Track vehicle insurance policies and renewal dates for the whole family.",
+ "start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0B4F8A","theme_color":"#0B4F8A",
+ "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+          {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+          {"src":"icon-maskable.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
